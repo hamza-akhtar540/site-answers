@@ -1,0 +1,30 @@
+{
+  "name": "site-answers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste a website's address and get an AI Connect chat that answers from its pages. Unofficial.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "admin": "node src/admin.ts",
+    "load": "node load/run.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc",
+    "eval": "node eval/run.ts",
+    "e2e": "node e2e/chat.ts",
+    "site": "node site/build.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}

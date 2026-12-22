@@ -1,0 +1,30 @@
+{
+  "site": "https://tensorpass.app/docs",
+  "note": "Written on 22 December 2026 before the first search was run. `pages` lists each page that answers the question.",
+  "questions": [
+    { "ask": "How do I add the chat to my site without writing code?", "pages": ["/docs/without-code"] },
+    { "ask": "Is the Shopify app in the App Store yet?", "pages": ["/docs/quickstart/shopify", "/docs/without-code"] },
+    { "ask": "Which WordPress version does the plugin need?", "pages": ["/docs/quickstart/wordpress", "/docs/without-code"] },
+    { "ask": "How do I get a site key?", "pages": ["/docs/quickstart/site-key", "/docs/without-code"] },
+    { "ask": "How many free answers does a visitor get?", "pages": ["/docs/quickstart/site-key", "/docs/without-code", "/docs/providers/tensorpass", "/docs/providers/web-accounts"] },
+    { "ask": "How much does the TensorPass plan cost per month?", "pages": ["/docs/providers/tensorpass"] },
+    { "ask": "How do developers get paid a share of subscriptions?", "pages": ["/docs/providers/tensorpass", "/docs/quickstart/site-key"] },
+    { "ask": "Can I change the colours of the chat?", "pages": ["/docs/guides/theming"] },
+    { "ask": "How do I make the assistant ask before it places an order?", "pages": ["/docs/guides/tool-approval"] },
+    { "ask": "Does it work in Vue?", "pages": ["/docs/quickstart/vue"] },
+    { "ask": "set up AI Connect in a Next.js app", "pages": ["/docs/quickstart/nextjs"] },
+    { "ask": "Can visitors upload images or a PDF?", "pages": ["/docs/modules/attachments"] },
+    { "ask": "Does the chat work on an iPhone?", "pages": ["/docs/phones"] },
+    { "ask": "How do you stop prompt injection?", "pages": ["/docs/security", "/docs/modules/guards"] },
+    { "ask": "use my existing LangChain code with the visitor's account", "pages": ["/docs/guides/sdks/langchain"] },
+    { "ask": "How do I connect my MCP server on another domain, CORS?", "pages": ["/docs/guides/mcp-tools", "/docs/modules/web-components"] },
+    { "ask": "sign in with OpenRouter when the visitor has no wallet", "pages": ["/docs/providers/web-accounts", "/docs/providers/openrouter"] },
+    { "ask": "What changed in version 0.1.25?", "pages": ["/docs/changelog"] },
+    { "ask": "How do I install the agent skills in Claude Code?", "pages": ["/docs/agents"] },
+    { "ask": "Can I use a DeepSeek API key?", "pages": ["/docs/providers/deepseek-key", "/docs/providers"] },
+    { "ask": "difference between the panel and the popup", "pages": ["/docs/modules", "/docs/modules/panel", "/docs/modules/popup"] },
+    { "ask": "Does my Claude subscription work with this?", "pages": ["/docs/providers/claude", "/docs/providers"] },
+    { "ask": "add a search bar that answers questions", "pages": ["/docs/modules/search"] },
+    { "ask": "Who can see what my visitors ask?", "pages": ["/docs/security"] }
+  ]
+}

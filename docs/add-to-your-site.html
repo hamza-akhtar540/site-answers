@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add it to your site: Site Answers</title>
+  <meta name="description" content="Where to paste the two lines that add the chat to your website, and what to check afterwards.">
+  <meta property="og:site_name" content="Site Answers">
+  <meta property="og:title" content="Add it to your site: Site Answers">
+  <meta property="og:description" content="Where to paste the two lines that add the chat to your website, and what to check afterwards.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffe352' d='M0 0h16v16H0z'/%3E%3Cpath stroke='%23142038' stroke-width='2' d='M3 5h10M3 8h10M3 11h6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="index.html">Site<span>Answers</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="add-to-your-site.html" aria-current="page">Add it to your site</a></li>
+        <li><a href="limits-and-privacy.html">Limits and privacy</a></li>
+        <li><a href="questions.html">Questions</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content" class="wrap">
+<div class="page">
+  <h1>Add it to your site</h1>
+  <p class="lead">Site Answers gives you two lines of HTML. Paste them once, where your site takes custom code.</p>
+  <section><h2 id="the-lines">The two lines</h2>
+    <p>The first loads the AI Connect chat. The second adds the chat button and tells it where to search your pages. Yours will be longer than this short version, and already filled in.</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.26/dist/aiconnect-elements.js" defer&gt;&lt;/script&gt;
+&lt;aiconnect-chat variant="popup" mcp="your search address"&gt;&lt;/aiconnect-chat&gt;</code></pre></section>
+  <section><h2 id="site-key">Add your TensorPass site key</h2>
+    <p>TensorPass gives each site a free, public key. With it in the first line, TensorPass offers your visitors 3 free answers in 24 hours, so they can try the chat before connecting an AI account. It also lets TensorPass list your site in its Explore page. You can <a href="https://tensorpass.app/docs/quickstart/site-key">get a site key from TensorPass</a> and type it into Site Answers, which adds it to your lines.</p></section>
+  <section><h2 id="where">Where to paste them</h2>
+    <ul>
+      <li><strong>Plain HTML:</strong> just before <code>&lt;/body&gt;</code>, on each page that should have the chat.</li>
+      <li><strong>A site builder:</strong> look in the settings for "custom code", "embed" or "HTML". To show the chat on every page, choose the setting that applies to the whole site. Some builders offer this on paid plans only.</li>
+      <li><strong>WordPress:</strong> TensorPass has its own plugin, which already searches your posts and pages. Use that instead.</li>
+    </ul></section>
+  <section><h2 id="same-site">Use them on the site you typed</h2>
+    <p>The page at the address you typed must have the lines, even if other pages have them too. That is where Site Answers looks to check that the site is yours.</p>
+    <p>The search answers only the website whose address you gave, with or without <code>www</code>. The same lines on another website will show a chat that cannot search.</p>
+    <p>Preview addresses count as another website. If your builder shows a preview on its own address, test on your published site.</p></section>
+  <section><h2 id="check">Check that it works</h2>
+    <ol class="steps">
+      <li><h3>Open your published site</h3><p>A chat button should appear in a corner of the page. This first visit also turns the chat on.</p></li>
+      <li><h3>Ask something your pages answer</h3><p>The chat should show that it is searching, then answer with a link.</p></li>
+      <li><h3>Ask something they don't</h3><p>The chat should say that your site does not cover it.</p></li>
+    </ol></section>
+</div>
+  </main>
+  <footer class="wrap"><p>An independent project by <a href="https://github.com/hamza-akhtar540">Hamza Akhtar</a>, built with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>. Not affiliated with TensorPass.</p></footer>
+</body>
+</html>

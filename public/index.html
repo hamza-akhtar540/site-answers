@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Answers</title>
+  <meta name="description" content="Give your website's chat the answers that are already on your pages.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffe352' d='M0 0h16v16H0z'/%3E%3Cpath stroke='%23142038' stroke-width='2' d='M3 5h10M3 8h10M3 11h6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="/">Site<span>Answers</span></a></header>
+  <main class="wrap app">
+    <h1>Let your chat answer from your own pages</h1>
+    <p class="lead">Type your website's address. Its public pages are read, and you get two lines to paste into your site.</p>
+    <form id="add">
+      <input id="address" aria-label="Website address" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false" required>
+      <button class="button">Read my site</button>
+    </form>
+    <p id="problem" class="bad" role="alert" hidden></p>
+    <nav id="all" aria-label="Your sites" hidden><ul id="sites"></ul></nav>
+
+    <article id="site" hidden>
+      <header>
+        <h2 id="name"></h2>
+        <p id="status" role="status"></p>
+        <progress id="progress" aria-label="Pages read" hidden></progress>
+      </header>
+      <ol id="ready" class="steps" hidden>
+        <li>
+          <h3>Try it</h3>
+          <p>Ask as a visitor would, on your own AI account. Or search the pages here, with no AI, to see what the chat can find.</p>
+          <p class="row"><a class="button" id="preview" target="_blank" rel="noopener">Open the chat</a></p>
+          <form id="ask"><input id="question" aria-label="Question" placeholder="A question your visitors ask" maxlength="300" required><button class="button plain">Search</button></form>
+          <div id="hits" aria-live="polite"></div>
+        </li>
+        <li>
+          <h3>Paste these two lines into your site</h3>
+          <p>Put them just before <code>&lt;/body&gt;</code>, or in your site builder's setting for custom code.</p>
+          <label id="keyBox">Your TensorPass site key, so visitors can get free answers. <a href="https://tensorpass.app/docs/quickstart/site-key" target="_blank" rel="noopener">Get one free of charge</a>, or leave this empty.
+            <input id="key" placeholder="tpk_…" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100"></label>
+          <p id="badKey" class="bad" role="alert" hidden>A site key starts with tpk_, followed by letters and numbers.</p>
+          <pre id="code"></pre>
+          <p class="row"><button class="button plain" id="copy" type="button">Copy</button></p>
+          <p id="local" class="note" hidden>This service runs on this computer only, so on a published site these lines will not find it.</p>
+        </li>
+        <li>
+          <h3 id="onTitle"></h3>
+          <p id="onText"></p>
+          <p class="row"><button class="button plain" id="check" type="button">Check my site now</button> <span id="checked" role="status"></span></p>
+        </li>
+      </ol>
+      <section id="use" hidden>
+        <h2>This month</h2>
+        <p id="used"></p>
+        <meter id="meter" min="0" aria-labelledby="used"></meter>
+        <div id="missedBox"><h3>Searches that found nothing</h3><p class="note">Your visitors looked for these, and your pages did not answer.</p><ul id="missed"></ul></div>
+      </section>
+      <details id="skippedBox"><summary></summary><ul id="skipped"></ul></details>
+      <p class="row end"><button class="button plain" id="again" type="button">Read the pages again</button>
+        <button class="button plain danger" id="remove" type="button">Delete this site</button></p>
+    </article>
+  </main>
+  <footer class="wrap"><p>An independent project, built with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>. Not affiliated with TensorPass. This page keeps one cookie, to know which sites you added.</p></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

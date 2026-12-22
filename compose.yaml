@@ -1,0 +1,31 @@
+# The service, and optionally a Cloudflare Tunnel in front of it. The port is open to this computer only: the tunnel is
+# the one way in from the internet, so the visitor address it sets can be trusted.
+services:
+  site-answers:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:${PORT:-4700}}
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
+    ports: ["127.0.0.1:${PORT:-4700}:4700"]
+    volumes: ["data:/data"]
+    # Chrome opens strangers' pages, so it needs its own sandbox. Docker's usual profile stops it from making one, and
+    # this profile is the usual one plus that permission.
+    security_opt: ["seccomp=deploy/chrome-seccomp.json"]
+    cap_drop: [ALL]
+    shm_size: 512m
+    mem_limit: 2g
+    pids_limit: 512
+    stop_grace_period: 60s
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [public]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --url http://site-answers:4700
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      site-answers: { condition: service_healthy }
+volumes:
+  data:

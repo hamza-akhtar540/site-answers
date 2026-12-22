@@ -1,0 +1,28 @@
+<!-- title: Add it to your site: Site Answers -->
+<!-- description: Where to paste the two lines that add the chat to your website, and what to check afterwards. -->
+<div class="page">
+  <h1>Add it to your site</h1>
+  <p class="lead">Site Answers gives you two lines of HTML. Paste them once, where your site takes custom code.</p>
+  <section><h2 id="the-lines">The two lines</h2>
+    <p>The first loads the AI Connect chat. The second adds the chat button and tells it where to search your pages. Yours will be longer than this short version, and already filled in.</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.26/dist/aiconnect-elements.js" defer&gt;&lt;/script&gt;
+&lt;aiconnect-chat variant="popup" mcp="your search address"&gt;&lt;/aiconnect-chat&gt;</code></pre></section>
+  <section><h2 id="site-key">Add your TensorPass site key</h2>
+    <p>TensorPass gives each site a free, public key. With it in the first line, TensorPass offers your visitors 3 free answers in 24 hours, so they can try the chat before connecting an AI account. It also lets TensorPass list your site in its Explore page. You can <a href="https://tensorpass.app/docs/quickstart/site-key">get a site key from TensorPass</a> and type it into Site Answers, which adds it to your lines.</p></section>
+  <section><h2 id="where">Where to paste them</h2>
+    <ul>
+      <li><strong>Plain HTML:</strong> just before <code>&lt;/body&gt;</code>, on each page that should have the chat.</li>
+      <li><strong>A site builder:</strong> look in the settings for "custom code", "embed" or "HTML". To show the chat on every page, choose the setting that applies to the whole site. Some builders offer this on paid plans only.</li>
+      <li><strong>WordPress:</strong> TensorPass has its own plugin, which already searches your posts and pages. Use that instead.</li>
+    </ul></section>
+  <section><h2 id="same-site">Use them on the site you typed</h2>
+    <p>The page at the address you typed must have the lines, even if other pages have them too. That is where Site Answers looks to check that the site is yours.</p>
+    <p>The search answers only the website whose address you gave, with or without <code>www</code>. The same lines on another website will show a chat that cannot search.</p>
+    <p>Preview addresses count as another website. If your builder shows a preview on its own address, test on your published site.</p></section>
+  <section><h2 id="check">Check that it works</h2>
+    <ol class="steps">
+      <li><h3>Open your published site</h3><p>A chat button should appear in a corner of the page. This first visit also turns the chat on.</p></li>
+      <li><h3>Ask something your pages answer</h3><p>The chat should show that it is searching, then answer with a link.</p></li>
+      <li><h3>Ask something they don't</h3><p>The chat should say that your site does not cover it.</p></li>
+    </ol></section>
+</div>
