@@ -4,6 +4,8 @@ Paste a website's address and get an [AI Connect](https://github.com/tensorpass/
 
 AI Connect's script can be pasted into any site, but the chat then [reads none of the site's data](https://tensorpass.app/docs/without-code) unless a developer sets up an MCP server. This project runs that server for the owner. It is meant for sites that cannot host one, such as those built with Wix, Webflow, Squarespace or plain HTML.
 
+**Try it:** [add a site](https://129-80-123-90.sslip.io), or [ask TensorPass's docs](https://129-80-123-90.sslip.io/preview/037a5ad03c024b0bea). The chat on [the project's own website](https://hamza-akhtar540.github.io/site-answers/) runs on it too.
+
 This is an independent project. It is not affiliated with TensorPass.
 
 ## Run it
@@ -57,7 +59,7 @@ git clone https://github.com/hamza-akhtar540/site-answers && cd site-answers
 sudo ./deploy/setup.sh
 ```
 
-This installs Docker, starts the service behind Caddy, and gets an HTTPS certificate for `<the address>.sslip.io`, a free name that points at the server. Pass a domain of your own to use that instead. Run it again after `git pull` to update.
+This installs Docker, starts the service behind Caddy, and gets an HTTPS certificate for `<the address>.sslip.io`, a free name that points at the server. Pass a domain of your own to use that instead. Run it again after `git pull` to update. It has been run on Ubuntu 24.04 on an Oracle Cloud server (x86, 1 core, 4 GB of memory), where the service came back by itself after a reboot.
 
 **From any other computer.** A [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) brings visitors in with no open port, and needs a domain on Cloudflare:
 
@@ -97,7 +99,7 @@ These checks cover the search and the chat, not how well a real model answers.
 
 ## Not done yet
 
-- The container setup and `deploy/setup.sh` have not been run on a real server yet, and no permanent public copy of the service is running.
+- The public copy is a demo on one small trial server. It may move or stop, so do not rely on it for a real site yet.
 - PDFs are not read. Neither is text that appears only after a click, unless the page already holds it.
 - Search matches words and their endings. It does not know synonyms or spelling variants, such as colour and color.
 - An owner who clears their cookies cannot manage the site from the browser. They can add it again and paste the new lines, and the old site is deleted a week later.

@@ -51,8 +51,9 @@
 	],
 	"syscalls": [
 		{
-			"comment": "Allow create user namespaces",
+			"comment": "Allow what Chrome builds its sandbox from: user namespaces, and chroot inside them",
 			"names": [
+				"chroot",
 				"clone",
 				"setns",
 				"unshare"

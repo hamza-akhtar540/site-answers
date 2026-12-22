@@ -24,7 +24,9 @@ const site = createServer((request, response) => {
   }
   const type = TYPES[path.split('.').at(-1)!] ?? 'application/octet-stream';
   const body = readFileSync(file);
-  response.writeHead(200, { 'content-type': type }).end(path.endsWith('.html') ? body.toString().replace('</body>', `${lines}</body>`) : body);
+  // The published pages hold the lines of the public copy. Here they hold the ones this check was given, if any.
+  response.writeHead(200, { 'content-type': type }).end(path.endsWith('.html')
+    ? body.toString().replace(/<script [^]*<\/aiconnect-chat>\n(?=<\/body>)/, '').replace('</body>', `${lines}</body>`) : body);
 });
 await new Promise<void>((resolve) => { site.listen(0, '127.0.0.1', resolve); });
 const address = `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
