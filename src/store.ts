@@ -52,6 +52,17 @@ const priceWords = (text: string) => (RATE.test(text) ? ' price pricing cost '.r
 
 const indexed = (text: string) => text.normalize('NFKC').replace(UNSPACED, ' $& ');
 
+// The share of a title's words that the question holds, leaving out words such as "it" and "how". A page called "Site
+// key" is about the site key, while others only mention it, so its passages count for more. Every weight from 0.1 to 0.8
+// did equally well on eval/tensorpass-docs.json.
+const TITLE_WEIGHT = 0.3;
+const wordsOf = (text: string) => (text.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? [])
+  .filter((word) => !STOP_WORDS.has(word)).map((word) => word.replace(/(?:ing|ies|es|ed|s)$/, ''));
+function titleShare(title: string, asked: Set<string>): number {
+  const words = wordsOf(title);
+  return words.length ? words.filter((word) => asked.has(word)).length / words.length : 0;
+}
+
 // The words of a question as an FTS5 query. Each is quoted, so nothing a visitor types is read as query syntax.
 export function matchQuery(question: string): string | null {
   const words = question.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? [];
@@ -294,10 +305,17 @@ export class Store {
       return [];
     }
     const table = `search_${site.row}`;
-    const rows = this.db.prepare(`SELECT p.page, p.url, p.title, p.heading, p.text FROM ${table}
+    const rows = this.db.prepare(`SELECT p.page, p.url, p.title, p.heading, p.text,
+      bm25(${table}, 4.0, 3.0, 1.0) AS score FROM ${table}
       JOIN passages p ON p.row = ${table}.rowid WHERE ${table} MATCH ?
-      ORDER BY bm25(${table}, 4.0, 3.0, 1.0) LIMIT ?`)
-      .all(query, limit * 8) as unknown as (Passage & { page: string })[];
+      ORDER BY score LIMIT ?`)
+      .all(query, limit * 8) as unknown as (Passage & { page: string; score: number })[];
+    // The best score is the lowest: SQLite gives them as negative numbers.
+    const asked = new Set(wordsOf(question));
+    for (const row of rows) {
+      row.score *= 1 + TITLE_WEIGHT * titleShare(row.title, asked);
+    }
+    rows.sort((left, right) => left.score - right.score);
     // Pages often repeat a section, such as one setup step in every guide. The first copy is enough.
     const openings = new Set<string>();
     const distinct = rows.filter(({ heading, text }) => {

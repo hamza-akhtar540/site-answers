@@ -157,6 +157,20 @@ test('a price is found by a question about cost, with no such word beside it', (
   assert.equal(store.search(site.id, 'pro reports team').length, 3);
 });
 
+test('the page about a thing comes before a page that mentions it under a heading', () => {
+  const site = store.add('https://docs.example/');
+  const page = (name: string, heading: string, text: string) => ({ url: `https://docs.example/${name}`, title: name,
+    sections: [{ heading, anchor: null, blocks: [text] }] });
+  store.finishReading(site.id, { siteName: null, skipped: [], truncated: false, pages: [
+    page('React', 'Get your site key', 'Get a site key with this command.'),
+    page('Site keys', 'On the owners page', 'Sign in, type your domain and press Next. TensorPass reads the name, a line and an icon from its pages. You can copy or revoke any key there.'),
+    page('How it works', 'Reading', 'It reads the text of a page, and it reads the headings.'),
+    page('Limits', 'Files', 'It does not read PDF files, images or films, which many sites also hold beside their pages of text.'),
+    ...['Vue', 'Colours', 'Billing', 'Languages', 'Phones', 'Privacy', 'Errors', 'Speed'].map((name) => page(name, name, `Get started with ${name}.`))] });
+  assert.equal(store.search(site.id, 'How do I get a site key?')[0]!.title, 'Site keys');
+  assert.equal(store.search(site.id, 'can it read PDF files')[0]!.title, 'Limits');
+});
+
 test('a section several pages repeat is found once', () => {
   const site = store.add('https://guides.example/');
   const pages = ['a', 'b', 'c'].map((name) => ({ url: `https://guides.example/${name}`, title: name,

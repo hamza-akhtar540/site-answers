@@ -89,7 +89,7 @@ npm run eval         # reads https://tensorpass.app/docs once, then scores 24 qu
 npm run load         # searches from many visitors at once, on that same site
 ```
 
-On TensorPass's docs, 65 pages, the right page came first for 18 of the 24 questions, and in the first three for 23. The questions were written before any search was run.
+On TensorPass's docs, 65 pages, the right page came first for 21 of the 24 questions, and in the first three for 23. The questions were written before any search was run. One ranking weight was then chosen on them, and every value from 0.1 to 0.8 gave the same score.
 
 On that site, on one laptop (Apple M1 Pro) with the visitors on the same machine, 32 visitors at once got 457 searches a second with no failures. Half took under 61 ms and 95% under 119 ms. For one visitor at a time, half took under 2.5 ms.
 
