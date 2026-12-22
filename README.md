@@ -48,7 +48,18 @@ A search or a page read is counted before the work, in one SQL statement that al
 
 ## Put it online
 
-`compose.yaml` runs the service as a user without rights, with Chrome's sandbox on. The port is open to that computer only. A [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) can bring visitors to it:
+`compose.yaml` runs the service as a user without rights, with Chrome's sandbox on. The service's own port is open to that computer only, so there are two ways to let visitors in.
+
+**On a server with a public address.** On an empty Ubuntu server with ports 80 and 443 open in the cloud's firewall:
+
+```bash
+git clone https://github.com/hamza-akhtar540/site-answers && cd site-answers
+sudo ./deploy/setup.sh
+```
+
+This installs Docker, starts the service behind Caddy, and gets an HTTPS certificate for `<the address>.sslip.io`, a free name that points at the server. Pass a domain of your own to use that instead. Run it again after `git pull` to update.
+
+**From any other computer.** A [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) brings visitors in with no open port, and needs a domain on Cloudflare:
 
 ```bash
 cat > .env <<'EOF'
@@ -86,7 +97,7 @@ These checks cover the search and the chat, not how well a real model answers.
 
 ## Not done yet
 
-- The container setup in `compose.yaml` has not been tested yet, and no public copy of the service is running.
+- The container setup and `deploy/setup.sh` have not been run on a real server yet, and no permanent public copy of the service is running.
 - PDFs are not read. Neither is text that appears only after a click, unless the page already holds it.
 - Search matches words and their endings. It does not know synonyms or spelling variants, such as colour and color.
 - An owner who clears their cookies cannot manage the site from the browser. They can add it again and paste the new lines, and the old site is deleted a week later.

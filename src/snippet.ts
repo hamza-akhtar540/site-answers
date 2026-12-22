@@ -19,7 +19,9 @@ export const mcpAddress = (service: string, id: string) => `${service}/mcp/${id}
 
 const instructions = (site: Site) => `You answer visitors' questions about ${site.name}. Call search_site before you `
   + 'answer, and again with other words when it finds nothing. Answer only from what the tools return, in the '
-  + "visitor's language, and link the page each fact comes from. When the site does not say, tell the visitor so.";
+  + "visitor's language, and link the page each fact comes from. Start with the direct answer, in one to three short "
+  + 'sentences. When there are several ways to do something, give the easiest one and offer the others. Write out every '
+  + 'step or detail only when the visitor asks for it. When the site does not say, tell the visitor so.';
 
 export function snippet(site: Site, service: string, { siteKey = '', variant = 'popup', pinned = false } = {}): string {
   const attributes: Record<string, string> = {

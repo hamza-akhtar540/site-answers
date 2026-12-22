@@ -1,0 +1,6 @@
+# Gets and renews the certificate for the public address, and passes visitors on to the service. Caddy replaces any
+# X-Forwarded-For a visitor sends with the address they came from, so the service can trust it.
+{$PUBLIC_URL} {
+	encode zstd gzip
+	reverse_proxy site-answers:4700
+}

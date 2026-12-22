@@ -1,5 +1,6 @@
-# The service, and optionally a Cloudflare Tunnel in front of it. The port is open to this computer only: the tunnel is
-# the one way in from the internet, so the visitor address it sets can be trusted.
+# The service, and one of two ways in from the internet: Caddy on a server with a public address (profile web), or a
+# Cloudflare Tunnel (profile public). The service's own port is open to this computer only, so the visitor address that
+# Caddy or the tunnel sets can be trusted.
 services:
   site-answers:
     build: .
@@ -27,5 +28,16 @@ services:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     depends_on:
       site-answers: { condition: service_healthy }
+  web:
+    image: caddy:2
+    profiles: [web]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+    depends_on:
+      site-answers: { condition: service_healthy }
 volumes:
   data:
+  certificates:
